@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz App by Gyasuddin Khan — Pro</title>
+  <meta name="theme-color" content="#0f172a"/>
+  <link rel="stylesheet" href="Quiz.css">
+</head>
+<body>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <div class="app" id="app" role="application" aria-label="Quiz App">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">Q</div>
+        <div>
+          <h1>Quiz App</h1>
+          <div class="made-by">Made by <b>Gyasuddin Khan</b></div>
+        </div>
+      </div>
+      <button class="btn" id="muteBtn" aria-pressed="false" title="Toggle sound">🔊 Sound</button>
+    </header>
+
+    <div class="topbar">
+      <div class="stat" title="Overall progress">
+        <div class="progress" aria-hidden="true"><div class="bar" id="progressBar"></div></div>
+      </div>
+      <div class="stat" id="timer" aria-live="polite">⏳ <b>15s</b></div>
+      <div class="stat" id="streak">🔥 Streak: <b>0</b></div>
+      <div class="stat" id="score">⭐ Score: <b>0</b></div>
+    </div>
+
+    <div class="content">
+      <div class="panel" id="panel">
+        <div class="start" id="start">
+          <h2>Welcome!</h2>
+          <p>Enter your name to join the leaderboard and start the quiz.</p>
+          <input id="username" type="text" placeholder="Your Name" aria-label="Your name" autocomplete="name" />
+          <div class="row">
+            <button class="btn" id="startBtn">🚀 Start Quiz</button>
+            <button class="btn" id="howBtn">❓ How it works</button>
+          </div>
+          <p style="color:var(--muted);font-size:12px">Tip: use keys <b>1–4</b> to choose, <b>Enter</b> to submit/next.</p>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card">
+          <h3 style="margin-top:0">🏆 Leaderboard (Top 10)</h3>
+          <ol class="leader" id="leaderboard"></ol>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">🎯 Your Stats</h3>
+          <div id="stats">No games yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="snd-correct" preload="auto"><source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABYAAAAAAAB///8AAP//" type="audio/wav"></audio>
+  <audio id="snd-wrong" preload="auto"><source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABYAAAAAAAD///8A////" type="audio/wav"></audio>
+
+  <script src="Quiz.js"></script>
+  <!-- <script>
+   
+    // ========= Optional: Google Analytics (replace MEASUREMENT_ID) =========
+    // To enable GA4, uncomment below and replace G-XXXXXXXXXX with your ID.
+    // (function(){
+    //   const s = document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX'; document.head.appendChild(s);
+    //   window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-XXXXXXXXXX');
+    // })();
+  </script> -->
+</body>
+</html>
